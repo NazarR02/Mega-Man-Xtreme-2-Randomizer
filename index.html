@@ -1,0 +1,1672 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Man Xtreme 2 Randomizer</title>
+<style>:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #edf2f7;
+  --ink: #17212f;
+  --muted: #697586;
+  --line: #d8e1ea;
+  --blue: #2f6df6;
+  --blue-dark: #173ea7;
+  --red: #ef4444;
+  --green: #10a66a;
+  --shadow: 0 18px 55px rgba(23, 33, 47, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden],
+.is-hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(47, 109, 246, 0.08), transparent 34%),
+    linear-gradient(315deg, rgba(239, 68, 68, 0.08), transparent 32%),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.disclaimer-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(10, 18, 32, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.disclaimer-card {
+  width: min(560px, 100%);
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.disclaimer-card h2 {
+  margin: 4px 0 12px;
+  font-size: 1.35rem;
+}
+
+.disclaimer-card p {
+  margin: 0 0 12px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.disclaimer-card .primary-button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.app-shell {
+  width: min(1360px, 100%);
+  margin: 0 auto;
+  padding: 6px 20px 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 14px;
+  color: #f8fbff;
+  background: #101928;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+  margin: 2px 0 0;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.topbar .eyebrow {
+  color: #8ab4ff;
+}
+
+.topbar-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fbff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.language-toggle:hover {
+  background: #f8fbff;
+  color: #101928;
+}
+
+.status-pill,
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fbff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill.ready {
+  background: rgba(16, 166, 106, 0.18);
+  color: #d8ffec;
+}
+
+.status-pill.error {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ffd9dc;
+}
+
+.status-pill.muted {
+  color: #c7d4e3;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 330px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.control-panel,
+.main-panel {
+  min-width: 0;
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: calc(100vh - 80px);
+  position: sticky;
+  top: 6px;
+  z-index: 20;
+}
+
+.control-panel .panel-section {
+  padding: 7px 9px;
+}
+
+.control-panel .panel-section h2 {
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+
+.control-panel .rom-panel h2 {
+  display: none;
+}
+
+.control-panel .file-drop {
+  gap: 2px;
+  padding: 5px 8px;
+}
+
+.control-panel .file-drop-meta {
+  font-size: 0.73rem;
+}
+
+.control-panel .section-note {
+  margin-top: 5px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.control-panel .seed-row {
+  margin-bottom: 3px;
+}
+
+.control-panel .seed-row h2 {
+  margin: 0;
+}
+
+.control-panel .seed-textarea {
+  min-height: 36px;
+  height: 36px;
+  padding: 5px 8px;
+  resize: none;
+}
+
+.control-panel .icon-button {
+  width: 25px;
+  height: 25px;
+  font-size: 0.75rem;
+}
+
+.control-panel .toggle-row {
+  grid-template-columns: 18px 1fr;
+  gap: 7px;
+  padding: 3px 0;
+  align-items: center;
+}
+
+.control-panel .toggle-row input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.control-panel .toggle-row strong {
+  font-size: 0.76rem;
+}
+
+.control-panel .toggle-row small {
+  display: none;
+}
+
+.control-panel .segmented-control span {
+  min-height: 27px;
+  padding: 3px 2px;
+  font-size: 0.64rem;
+}
+
+.control-panel .action-row {
+  gap: 6px;
+}
+
+.control-panel .primary-button,
+.control-panel .secondary-button {
+  min-height: 34px;
+  font-size: 0.76rem;
+}
+
+.control-panel .action-panel {
+  position: static;
+}
+
+.control-panel .options-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.control-panel .options-panel .toggle-row {
+  flex: 1;
+  align-content: center;
+}
+
+.control-panel .starting-panel {
+  position: relative;
+}
+
+.control-panel .rom-panel #romPreparation,
+.control-panel .starting-panel #startingGearHint {
+  display: none;
+}
+
+.panel-section,
+.customization-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(23, 33, 47, 0.06);
+}
+
+.panel-section {
+  padding: 14px;
+}
+
+.panel-section h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.file-drop {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px dashed #9aa8ba;
+  border-radius: 8px;
+  background: #f9fbff;
+  color: var(--ink);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.file-drop:hover {
+  border-color: var(--blue);
+  background: #f2f6ff;
+  transform: translateY(-1px);
+}
+
+.file-drop-title {
+  font-weight: 800;
+}
+
+.file-drop-meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+#romFile {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.input-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 1.15rem;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.icon-button:hover {
+  background: var(--blue);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.text-input,
+.select-input,
+.palette-input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  outline: none;
+  padding: 9px 10px;
+  resize: vertical;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.text-input:focus,
+.select-input:focus,
+.palette-input:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 109, 246, 0.14);
+}
+
+.seed-textarea {
+  min-height: 74px;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.toggle-row {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.toggle-row:first-of-type {
+  border-top: 0;
+}
+
+.toggle-row input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--blue);
+}
+
+.toggle-row strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.toggle-row small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.palette-grid label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.palette-input {
+  text-transform: uppercase;
+}
+
+.preview-section {
+  display: grid;
+  justify-items: center;
+}
+
+#characterCanvas,
+#armoredCharacterCanvas {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    #141c2b;
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(23, 33, 47, 0.16);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.action-panel {
+  position: sticky;
+  top: 12px;
+  z-index: 4;
+  background: #ffffff;
+}
+
+.action-row .primary-button {
+  grid-column: 1 / -1;
+}
+
+.bps-download-button,
+.lua-download-button {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 46px;
+  border-radius: 8px;
+  font-weight: 900;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.primary-button {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(47, 109, 246, 0.28);
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--blue-dark);
+}
+
+.secondary-button {
+  background: #101928;
+  color: #ffffff;
+}
+
+.secondary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(16, 25, 40, 0.22);
+}
+
+.main-panel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.customization-panel {
+  min-height: calc(100vh - 80px);
+  padding: 10px;
+  position: relative;
+}
+
+.preview-palette-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+
+.preview-palette-tabs button {
+  flex: 1 0 auto;
+  min-height: 29px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.preview-palette-tabs button:hover,
+.preview-palette-tabs button.active {
+  background: #fff;
+  color: var(--blue-dark);
+  box-shadow: 0 2px 8px rgba(23, 33, 47, 0.1);
+}
+
+.palette-file-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.palette-tool-button {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.palette-tool-button:hover {
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.help-button {
+  background: var(--surface-alt);
+}
+
+.palette-help-panel {
+  position: absolute;
+  z-index: 8;
+  top: 54px;
+  right: 10px;
+  width: min(620px, calc(100% - 20px));
+  padding: 11px 13px;
+  border: 1px solid #b9cffb;
+  border-radius: 8px;
+  background: #f3f7ff;
+  color: #243247;
+  font-size: 0.79rem;
+  line-height: 1.4;
+  box-shadow: 0 14px 35px rgba(23, 33, 47, 0.18);
+}
+
+.palette-help-panel ul {
+  display: grid;
+  gap: 4px;
+  margin: 7px 0 0;
+  padding-left: 18px;
+}
+
+.customization-panel h2,
+.customization-panel h3 {
+  margin: 0 0 12px;
+}
+
+.player-customization {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(420px, 1.25fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.palette-editor-card {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfdff;
+}
+
+.palette-editor-card h3 {
+  margin-top: 9px;
+  font-size: 0.8rem;
+}
+
+.palette-byte-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(58px, 1fr));
+  gap: 6px;
+}
+
+.palette-byte-grid label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.palette-byte-grid .palette-input {
+  min-height: 32px;
+  padding: 5px;
+  text-align: center;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.preview-area {
+  min-width: 0;
+}
+
+.preview-swatches {
+  margin-top: 10px;
+}
+
+.preview-grid figure {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.preview-grid figcaption {
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.preview-grid canvas {
+  display: block;
+  width: min(100%, 210px);
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 8px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.compact-heading {
+  margin: 0 0 10px;
+}
+
+.message-box {
+  position: absolute;
+  z-index: 9;
+  top: 54px;
+  left: 10px;
+  right: 10px;
+  padding: 13px 14px;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  background: #f3f7ff;
+  color: #243247;
+  line-height: 1.45;
+}
+
+.message-box.error {
+  border-left-color: var(--red);
+  background: #fff1f2;
+}
+
+.message-box.success {
+  border-left-color: var(--green);
+  background: #ecfdf5;
+}
+
+.toast-bubble {
+  position: fixed;
+  z-index: 30;
+  right: 18px;
+  bottom: 18px;
+  width: min(360px, calc(100vw - 36px));
+  padding: 11px 14px;
+  border: 1px solid #b9cffb;
+  border-radius: 12px;
+  background: #f3f7ff;
+  color: #243247;
+  box-shadow: 0 14px 35px rgba(23, 33, 47, 0.22);
+  font-size: 0.79rem;
+  font-weight: 750;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.toast-bubble.success {
+  border-color: #9bd9bd;
+  background: #e9f9f1;
+  color: #05603a;
+}
+
+.toast-bubble.error {
+  border-color: #f2a7ad;
+  background: #fff0f1;
+  color: #a11b2b;
+}
+
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    min-height: 0;
+    position: static;
+  }
+
+  .control-panel .action-panel {
+    margin-top: 0;
+  }
+
+  .customization-panel {
+    min-height: 0;
+  }
+
+  .action-row {
+    position: static;
+  }
+
+  .player-customization {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .topbar,
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar-status {
+    justify-content: flex-start;
+  }
+
+  .topbar-meta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar h1 {
+    font-size: 1.7rem;
+  }
+
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .palette-byte-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.section-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+
+.segmented-control label {
+  min-width: 0;
+}
+
+.segmented-control input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented-control span {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 6px 5px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.segmented-control input:checked + span {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(23, 33, 47, 0.12);
+}
+
+.segmented-control input:focus-visible + span {
+  outline: 3px solid rgba(47, 109, 246, 0.18);
+}
+
+.custom-starting-gear {
+  display: grid;
+  gap: 14px;
+  position: absolute;
+  z-index: 25;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: min(540px, calc(100vw - 40px));
+  max-height: calc(100vh - 100px);
+  margin: 0;
+  padding: 14px;
+  overflow-y: auto;
+  border: 1px solid #b9cffb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 35px rgba(23, 33, 47, 0.2);
+}
+
+.starting-gear-group h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.starting-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.starting-item-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfdff;
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.starting-item-option input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.custom-starting-confirm {
+  position: sticky;
+  bottom: 0;
+  min-height: 36px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 900;
+  box-shadow: 0 8px 18px rgba(47, 109, 246, 0.24);
+}
+
+.custom-starting-confirm:hover {
+  background: var(--blue-dark);
+}
+
+@media (max-width: 420px) {
+  .segmented-control {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .custom-starting-gear {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100vh - 24px);
+  }
+}
+
+.control-panel{min-height:0;gap:10px}.control-panel .panel-section{padding:14px}.control-panel .toggle-row small{display:block}.control-panel .options-panel .toggle-row{padding:10px 0}
+.control-panel .file-drop{padding:16px}.main-panel{display:grid;gap:10px}.compact,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{justify-content:space-between}.compact{margin-top:8px}.compact canvas{image-rendering:pixelated;background:#dce8f7;border-radius:6px;width:64px;height:64px}
+.compact select,.compact input, #hex{border:1px solid var(--line);border-radius:5px;padding:3px;background:white;height:31px;cursor:pointer}
+.compact input{width:34px}.bar h2{margin:0;font-size:1rem}.compact details{font-size:12px}summary{cursor:pointer;color:var(--blue-dark);font-weight:700}
+#hex{width:120px;font-family:monospace}.palette-tool-button[aria-pressed=true]{background:var(--blue);color:white}
+
+.settings,#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(202px,1fr));gap:8px;margin-top:12px}
+.settings .toggle-row,#pick label{border:1px solid var(--line);border-radius:7px;padding:10px;background:#f8faff}
+#pick label{font-size:12px;padding:6px}#pick input{accent-color:var(--blue);vertical-align:middle}
+.bar select,.compact select{max-width:100%;border:1px solid var(--line);border-radius:6px;background:white;padding:5px;font-size:13px}
+pre{white-space:pre-wrap;font:13px/1.6 monospace}.section-note,#status{font-size:13px;color:#52647f;line-height:1.5;overflow-wrap:anywhere}
+#fileName{overflow-wrap:anywhere;max-width:100%}.file-drop:focus-within{outline:2px solid var(--blue)}.main-panel>section{padding:16px;min-height:0}.topbar-status{flex-wrap:wrap}#valid{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:980px){.control-panel{display:flex;position:static}.workspace{grid-template-columns:1fr}}
+</style>
+<div class="app-shell">
+<header class="topbar"><h1>Mega Man Xtreme 2 Randomizer</h1><div class="topbar-status"><span class="status-pill" id="loaded">No ROM loaded</span><span class="status-pill ready" id="valid">Seed 001</span></div></header>
+<main class="workspace"><aside class="control-panel">
+<section class="panel-section"><label class="file-drop"><input class="visually-hidden" type="file" accept=".gbc" id="file"><span class="file-drop-title">Select game file</span><span id="fileName" class="file-drop-meta">Mega Man Xtreme 2 (USA, Europe).gbc</span></label><p class="section-note">Only needed for GBC export. Your file stays on this device.</p></section>
+<section class="panel-section"><div class="seed-row"><h2><label for="seed">Seed</label></h2><button class="palette-tool-button" id="roll">Random seed</button></div><input class="text-input seed-textarea" id="seed" value="001" maxlength="32" spellcheck="false"></section>
+<section class="panel-section options-panel"><h2>Game options</h2>
+<label class="toggle-row"><input type="checkbox" id="fast" checked><span><strong>Fast mode</strong><small>Skip boss introductions.</small></span></label>
+<label class="toggle-row"><input type="checkbox" id="msg"><span><strong>Show item names</strong><small>Pause briefly after each pickup.</small></span></label>
+<label class="toggle-row"><input type="checkbox" id="skip"><span><strong>Skip intro stage</strong><small>Start at stage select in Xtreme mode.</small></span></label>
+<label class="toggle-row"><input id="auto" type="checkbox"><span><strong>Generate spoiler log</strong><small>Download a TXT with the patch or ROM.</small></span></label></section>
+<section class="panel-section"><div class="action-row"><button class="primary-button" id="ips">Download IPS</button><button class="secondary-button" id="rom" disabled>Save GBC</button><button class="secondary-button" id="bps" disabled>Save BPS</button><button class="secondary-button" id="tracker">Download tracker</button><button class="secondary-button" id="log">Spoiler log</button></div><div role="status" id="status"></div></section></aside>
+<div class="main-panel">
+<section class="customization-panel"><div class="bar"><h2>Randomization</h2><button class="palette-tool-button" id="share">Save settings</button><button class="palette-tool-button" id="restore">Load settings</button><input type="file" hidden id="settingsFile" accept=".json"></div>
+<div class="settings"><label class="toggle-row"><input type="checkbox" id="weak"><span><strong>Randomize boss weaknesses</strong><small>Shuffle X weapon damage for eight bosses and Sigma. The first boss can use the Buster route.</small></span></label><label class="toggle-row"><input type="checkbox" id="items" checked><span><strong>Randomize items</strong><small>Shuffle Hearts and Sub Tanks.</small></span></label><label class="toggle-row"><input type="checkbox" id="armor" checked><span><strong>Randomize armor</strong><small>Mix X and Zero capsule upgrades.</small></span></label><label class="toggle-row"><input type="checkbox" id="boss" checked><span><strong>Randomize boss rewards</strong><small>Allow boss weapons anywhere.</small></span></label><label class="toggle-row"><input type="checkbox" id="shop" checked><span><strong>Randomize shop</strong><small>Shuffle the 12 purchasable parts.</small></span></label><label class="toggle-row"><input type="checkbox" id="lock" checked><span><strong>Lock boss doors</strong><small>Require each boss key. Sigma keys stay active.</small></span></label><label class="toggle-row"><input type="checkbox" id="full" ><span><strong>Require full progression</strong><small>Collect every pickup, buy all parts and beat all eight bosses before Sigma.</small></span></label></div>
+<p class="section-note">Unchecked categories keep their original main rewards unless already owned. Extra items can still appear alongside them.</p></section>
+<section class="customization-panel"><div class="bar"><h2>Starting gear</h2><select id="gear" aria-label="Starting gear"><option value="none">None</option><option value="normal">Normal · 2 items</option><option value="generous">Generous · 4 items</option><option value="custom">Custom</option></select></div>
+<div id="selection" hidden><p class="section-note">Select up to four items. Boss keys are included automatically when doors are unlocked.</p><div id="pick"></div></div></section>
+<section class="customization-panel"><div class="bar"><h2>Player palettes</h2><div><button class="palette-tool-button" id="x">X</button> <button class="palette-tool-button" id="zero">Zero</button> <select id="weapon" aria-label="Weapon palette"><option value="">Weapon palettes</option></select></div></div>
+<div class="compact"><canvas width="32" height="32" id="sprite" aria-label="Player preview"></canvas>
+<select id="preset" aria-label="Base palette"><option>Original</option><option>Green</option><option>Violet</option><option>Gold</option><option>Ice</option><option>Red</option><option disabled>Custom</option></select>
+<input type="color" id="c0" aria-label="Highlight"><input type="color" id="c1" aria-label="Suit"><input type="color" id="c2" aria-label="Outline">
+<button class="palette-tool-button" id="reset">Reset</button><details><summary>Hex</summary><input id="hex" aria-label="Six GBC color bytes" maxlength="12"></details>
+<button class="palette-tool-button" id="randomColors">Randomize all</button><button class="palette-tool-button" id="chaos">Chaos</button>
+<button class="palette-tool-button" id="saveColors">Save</button><button class="palette-tool-button" id="loadColors">Load</button><input hidden type="file" id="colorFile" accept=".json"></div></section>
+<p class="section-note">Apply the IPS to a clean ROM or use the exported GBC directly. Start a new Xtreme game.</p></div></main></div>
+<script>
+
+const db={"tracker":"-- Mega Man Xtreme 2 / BizHawk\nlocal function read(addr) return memory.read_u8(addr,\"System Bus\") end\nlocal source = debug.getinfo(1,\"S\").source\nlocal folder = source:match(\"^@(.+[/\\\\])\") or \"./\"\nlocal function publish()\n local state=string.format(\n  \"window.mx2TrackerState={mode:%d,xWeapons:%d,zeroWeapons:%d,xArmor:%d,zeroArmor:%d,parts1:%d,parts2:%d,parts3:%d,keys:%d,sigma:%d,hearts:%d,tanks:%d,sf:%d};\\n\",\n  read(0xc004),read(0xc0a0),read(0xc0a0),read(0xc0d8),read(0xc0dd),read(0xc0d0),read(0xc0d1),read(0xc0d2),read(0xc0fa),read(0xc0fb),math.max(0,math.min(8,math.floor((read(0xc0d9)-16)/2))),read(0xc0d8),read(0xc0c7))\n local file=io.open(folder..\"state.js\",\"w\")\n if file then file:write(state);file:close() end\nend\nlocal frame=0\nwhile true do\n if frame==0 then publish() end\n frame=(frame+1)%20\n emu.frameadvance()\nend\n","digest":"e37a14a8e61bd64f2226dacc26a7ee75dd90abfcf88c5016eb97b76ecda0ddca","checksum":99591701,"colors":[[87339,"de7b00794208"],[87431,"de7b1d014808"],[87347,"ff5f1d000900"],[87355,"ff7f4f7d0528"],[87363,"f97f007fc030"],[87371,"de7bbe028c00"],[87379,"ff5fe9034001"],[87395,"ff7fff017200"],[87403,"bf5f0e010200"],[87387,"ff7f1f400a14"]],"blocks":[[114432,0],[212656,0]],"core":[[8298,"207e",174],[91652,"cd807e0000",915],[97920,"fa04c0fe04200cf08fcb772806fac7c0cb4fc9fac7c0cb47c9",0],[113408,"79876f267e2a466f26c07ea0c9",0],[113424,"79fe26d0cd",0],[113430,"7bc07eb0777987816f267f06032ae5c5cd407bc1e10520f5c9",0],[113472,"a7c8fe2bd0fe01ca807bfe02caa07b4f87c6606f267e2a466f26c07eb07779fe0bdae07bfe13d0d60bc6c06f267e6e26c0365cc9",0],[113536,"fa84c0fe20d02184c034342ed934342ede34342121c13434c9",0],[113568,"fa83c006102168c0cb672807cb6fc006202c",0],[113587,"cbfe2e837eb0772ed87eb0772edd7eb077c9",0],[113632,"79fe0520053e40ea6ec0fac9c0a73ed828013cbdc07eea83c0fac9c0a7c0fa83c0e60ffe0fc0afead3c0ead4c0ead6c0ead7c0c9",0],[113696,"79fe83280a7ba7c80e",0],[113706,"0fd80c18fb0e08cb6bc80cc9",0],[113728,"cd207cc3",0],[113733,"7b",0],[113736,"cd207cc3107b",0],[114176,"9b019b029b049b089b109b209b409b80f740f780f710f840f880f908f910f920f940f980c001c002c004c008c010c020c040c080f701f702f704f708f801f802f804f808f810f901f902f904",0],[114278,"d801d802d804d808dd01dd02dd04dd08a008a002a004a001a010a040a080a020fa01fa02fa04fa08fa10fa20fa40fa80fb01fb02d001d002d004d008d101d102d104d108d110d201d202d204c701c702",0],[114368,"7270716f73757674",0],[174150,"21",250],[174154,"ce18",111],[211047,"c3c07e",330],[211158,"cd907e",537],[211196,"cd907e",537],[211236,"cd907e",537],[211274,"cd907e",537],[211300,"cd907e",537],[211338,"cd907e",537],[211573,"cd907e",537],[211614,"cde07e",273],[211625,"cd907e",537],[211652,"cd907e",537],[211670,"c3f07e",385],[211874,"cd907e",537],[212624,"fa04c0fe04fa5fc0c0a7c8fe09d0e5c54f06",0],[212643,"21af7e097ec1e1c9",0],[212672,"fa04c0fe042013fa5fc0c6114f3e0621107bcd7506cd907ea7c8cd037ac36a78fa04c0fe04c83e5c77c9",0],[212720,"fa04c0fe04c821a0c0c3d97a",0],[225043,"cd007e00",739],[225066,"c3407e",329],[225225,"cd207e00",763],[225256,"c3607e",154],[228864,"fa04c0fe042805fa83c0a6c9c5d5e55e0e833e0621407ccd7506e1d1c1c9",0],[228896,"fa04c0fe042805fa9bc0a6c9c5d5e55e0e9b3e0621407ccd7506e1d1c1c9",0],[228928,"fa04c0fe0428062168c0c32d6f0e83c3807e",0],[228960,"622e0afa04c0fe04c2eb6f0e9bc3807e",0],[228992,"d5622e0a5e3e0621487ccd7506d1c3546f",0],[407559,"c3a07f",145],[409504,"f5c5622e0a7efe01c2d07ffa04c0fe04c2d07ffa5fc03dfe08d2d07f4f06",0],[409535,"21e07f09fafac0a6c2d07fc1f1c9",0],[409552,"c1f1622e01c30a78",0],[409568,"0102040810204080",0],[477260,"407e",310],[488434,"607f",163],[489232,"cd007f",650],[489243,"cd107f",689],[489317,"cd207f",651],[489328,"cd307f",690],[489377,"cd407f",652],[489388,"cd507f",691],[489576,"c3a07f",156],[491264,"fa04c0fe04fad0c0c0faf7c0c9",0],[491280,"fa04c0fe043effc8faf7c0c9",0],[491296,"fa04c0fe04fad1c0c0faf8c0c9",0],[491312,"fa04c0fe043effc8faf8c0c9",0],[491328,"fa04c0fe04fad2c0c0faf9c0c9",0],[491344,"fa04c0fe043effc8faf9c0c9",0],[491360,"fa04c0fe04c22a79faf7c0f5f6dfeaf7c0faf8c0f5f6dfeaf8c0faf9c0f53effeaf9c0cd2a79f1eaf9c021f8c07ee62047f1b0327ee62047f1b077c9",0],[491424,"fa04c0fe042018faa1ca4f06",0],[491437,"21d07f097efeff28094f3e0621107bc37506210279c36b78",0],[491472,"1a1b1c1dffff1e1f202122ff232425",0],[671264,"cd347afa04c0fe04c0fa83c0cb6728053e8cea68c0fa83c0cb6f28053e8cea69c0216dc0361c230609cb762802365c230520f6c9",0],[779618,"cd907f00000000000000000000000000",2249],[780230,"cd407f00000000000000000000000000",2281],[786240,"fa04c0fe04202afafac0cb37e6f047fa5fc0b022fafac0e6f047fa66c0b022fa04c022fafbc0cb37e6f047fab0c0b022c9fa5fc022fa66c022fa04c022fab0c022c9",0],[786320,"afeafac0eafbc023237e2b2bfe04202f2a47e60fea5fc078cb37e60f472a4fe6f0b0eafac079e60fea66c02aea04c02a47e60feab0c078cb37e60feafbc0c92aea5fc02aea66c02aea04c02aeab0c0c9",0],[891264,"c3307f",493],[891509,"c3007f",537],[900864,"fa04c0fe042018fa5fc03dfe083061c60a4f3e0621",0],[900886,"7bcd750637c03fc9",0],[900895,"fa5fc0c3785a",0],[900912,"fa04c0fe042022fa5fc03dfe08301ac60a4ffa83c0f53e0621107bcd7506f147fa83c0a8ea28c0c9",0],[900956,"cdc759c38359",0],[900976,"fa5fc0fe0bda1f7ffe0dd21f7f37c9",0],[994501,"cd807e",618],[994612,"607e",359],[995005,"607e",359],[996373,"c3207e",446],[996380,"cda07e",618],[996464,"cdc07e",602],[998944,"fa04c0fe042008faacc0fe03ca2b74fa04c0c31874",0],[998976,"fa04c0fe04c2c373fa5fc03dfe0cd2c3733e01a7c9",0],[999008,"fa04c0fe04c2f473fafbc0e603fe0337c83fc9",0],[999040,"fa04c0fe04fab0c0c0fe01c03e02eab0c0c9",0],[999072,"fa04c0fe04fab0c0c0fe02d8fa5fc03dfe083e01d8fab0c0c9",0],[999104,"fa04c0fe042006fab0c0fe02d03e02eab0c0c9",0]],"locations":["Heart / Flame Mammoth","Heart / Launch Octopus","Heart / Neon Tiger","Heart / Volt Catfish","Heart / Wire Sponge","Heart / Overdrive Ostrich","Heart / Tunnel Rhino","Heart / Blast Hornet","Sub Tank / Flame Mammoth","Sub Tank / Wire Sponge","Capsule / Flame Mammoth","Capsule / Launch Octopus","Capsule / Neon Tiger","Capsule / Volt Catfish","Capsule / Wire Sponge","Capsule / Overdrive Ostrich","Capsule / Tunnel Rhino","Capsule / Blast Hornet","Boss / Flame Mammoth","Boss / Launch Octopus","Boss / Neon Tiger","Boss / Volt Catfish","Boss / Wire Sponge","Boss / Overdrive Ostrich","Boss / Tunnel Rhino","Boss / Blast Hornet","Shop / Hyper Dash","Shop / Super Recover","Shop / Energy Saver","Shop / Barrier Extender","Shop / Buster Plus 1","Shop / Buster Plus 2","Shop / Speed Shot","Shop / Ultimate Buster","Shop / Hyper Charge","Shop / Saber Plus 1","Shop / Saber Plus 2","Shop / Ultimate Saber"],"names":["","HEART","SUB TANK","X BOOTS","X BUSTER","X ARMOR","X HELMET","ZERO HELMET","ZERO FINAL","ZERO ARMOR","ZERO BOOTS","FIRE WAVE","MARINE TORNADO","RAY CLAW","TRI-THUNDER","STRIKE CHAIN","SONIC SLICER","TORNADO FANG","BOMB BEE","MAMMOTH KEY","OCTOPUS KEY","TIGER KEY","CATFISH KEY","SPONGE KEY","OSTRICH KEY","RHINO KEY","HORNET KEY","SIGMA KEY 1","SIGMA KEY 2","HYPER DASH","SUPER RECOVER","ENERGY SAVER","BARRIER EXTENDER","BUSTER PLUS 1","BUSTER PLUS 2","SPEED SHOT","ULTIMATE BUSTER","HYPER CHARGE","SABER PLUS 1","SABER PLUS 2","ULTIMATE SABER","HADOUKEN","SHORYUKEN"],"fast":[[996282,"c3007f",101],[999168,"fa04c0fe04c83e06212567c37506",0]],"msg":[[32000,"8080808080808080808080808080808080808080808885819294808080808080808080809395828094818e8b80808080808080809880828f8f949380808080808080808098808295939485928080808080808080988081928d8f92808080808080808080988088858c8d85948080808080809a85928f8088858c8d85948080808080809a85928f8086898e818c8080808080809a85928f8081928d8f928080808080809a85928f80828f8f949380808080808086899285809781968580808080808d8192898e8580948f928e81848f808080808092819980838c81978080808080809492899e9488958e8485928080808080939492898b8580838881898e80808080938f8e898380938c8983859280808080948f928e81848f8086818e87808080808080828f8d82808285858080808080808d818d8d8f9488808b859980808080808f83948f909593808b85998080808080809489878592808b859980808080808083819486899388808b859980808080808093908f8e8785808b859980808080808f939492898388808b85998080808080809288898e8f808b859980808080808080888f928e8594808b859980808080809389878d81808b8599809b80808080809389878d81808b8599809c80808080808088999085928084819388808080809395908592809285838f96859280808080858e8592879980938196859280808281929289859280859894858e8485928082959394859280908c9593809b80808082959394859280908c9593809c808080808093908585848093888f94808080958c94898d8194858082959394859280808088999085928083888192878580808080938182859280908c9593809b80808080938182859280908c9593809c808080958c94898d81948580938182859280808080808881848f958b858e8080808080808093888f9299958b858e808080802120d00140023e80220b78b13e8020f81122d021",0],[32709,"d006032aa7c8e5c5d56f26",0],[32721,"2929292901",0],[32727,"7d0906102a12130520fad12120",0],[32741,"19545dc1e10520dbc9",0],[80816,"4218ff7f",0],[80896,"f040ea04d0f04ff5f068f5f04af5f04bf5f0",0],[80915,"f5cd457dfa04d0e6083e9c28023e98ea05d0672e",0],[80936,"afe04f11",0],[80941,"d3014002cd3c7d3e01e04ffa05d0672e",0],[80958,"1140d5014002cd3c7d21",0],[80969,"8811",0],[80972,"d801",0],[80975,"02cd3c7d21",0],[80981,"db063878e068f069220478fe4020f43eb8e06821b07b06082ae0690520fa21",0],[81013,"7f11",0],[81016,"8806",0],[81019,"2a1213af12130520f7fa05d0672e",0],[81034,"0140023e8f220b78b120f8afe04ffa05d0571e",0],[81054,"2120d0014002cd3c7d3e07e04bfa04d0e6803e782001afe04afa04d0e61ef6a1cb5f2002f640e0400660fa01d0a728020690cd517dc5f0f821",0],[81112,"40cd75063e07e070c10520eccd457dafe04ffa05d0571e",0],[81136,"21",0],[81138,"d3014002cd3c7d3e01e04ffa05d0571e",0],[81155,"2140d5014002cd3c7d21",0],[81166,"d811",0],[81169,"8801",0],[81172,"02cd3c7d3eb8e06821",0],[81182,"db06082ae0690520faf1e0",0],[81194,"f1e04bf1e04af1e068f1e04ffa04d0e040c92a12130b78b120f8c9f040cb7fc8cd517dafe040c9f044fe9030faf044fe9038fac9",0],[81673,"3844447c444444",0],[81681,"78444478444478",0],[81689,"3c40404040403c",0],[81697,"78444444444478",0],[81705,"7c40407840407c",0],[81713,"7c404078404040",0],[81721,"3c40404c44443c",0],[81729,"4444447c444444",0],[81737,"38101010101038",0],[81745,"1c080808084830",0],[81753,"44485060504844",0],[81761,"4040404040407c",0],[81769,"446c5454444444",0],[81777,"4464544c444444",0],[81785,"38444444444438",0],[81793,"78444478404040",0],[81801,"38444444544834",0],[81809,"78444478504844",0],[81817,"3c404038040478",0],[81825,"7c101010101010",0],[81833,"44444444444438",0],[81841,"44444444442810",0],[81849,"44444454546c44",0],[81857,"44442810284444",0],[81865,"44442810101010",0],[81873,"7c04081020407c",0],[81881,"10301010101038",0],[81889,"3844040810207c",0],[81898,"10107c1010",0],[81908,"7c",0],[81913,"1010101010",0],[81919,"10",0],[113454,"c3607c",201],[113760,"f3f070f53e07e0707987816f267f11",0],[113776,"d02a12132a12137e123e0121b07fcd75063e0421",0],[113797,"7ccd7506f1e070fbc9",0]],"skip":[[173819,"c3307f0000",664],[180016,"fa04c0fe043e",0],[180023,"20013ceab0c0c3",0],[180031,"67",0]],"damage":[[244739,798],[244794,797],[244849,547],[244904,296],[244959,547],[245014,296],[245069,1300],[245124,45],[245344,50]]};
+// Código compartido entre el generador local y el HTML sin servidor.
+function progression(seed,opt={}) {
+  let state=2166136261;
+  for(const c of new TextEncoder().encode('MX2U1/'+seed)) state=Math.imul(state^c,16777619);
+  function next(n) {
+    state=(state+0x6D2B79F5)|0;
+    let t=Math.imul(state^state>>>15,1|state);
+    t=(t+Math.imul(t^t>>>7,61|t))^t;
+    return Math.floor(((t^t>>>14)>>>0)*n/4294967296);
+  }
+  function shuffle(a){
+    for(let i=a.length-1;i>0;--i){const j=next(i+1);[a[j],a[i]]=[a[i],a[j]]}
+    return a;
+  }
+  // Selección conservadora: las compras no se necesitan para reunir ADN.
+  const prices=[1000,200,100,100,200,200,100,500,1000,200,500,800];
+  const requirements={1:[3],8:[3],10:[3,6],12:[11],15:[3,16],16:[15],17:[17]};
+  const keys=Array.from({length:8},(_,i)=>19+i);
+  const initial=opt.lock===false?keys.slice():[];
+  const candidates=[3,6,11,15,16,17,...keys.filter(k=>!initial.includes(k))];
+  if(opt.gear==='custom')initial.push(...(opt.selected||[]).filter(v=>!initial.includes(v)));
+  if(opt.gear==='normal'||opt.gear==='generous')initial.push(...shuffle(candidates).slice(0,opt.gear==='normal'?2:4));
+  let weaknesses;
+  function solve(rows) {
+    weaknesses=[];
+    const remaining=shuffleIfEnabled(), damage=()=>4+next(4);
+    function shuffleIfEnabled(){return opt.weak?shuffle([11,12,13,14,15,16,17,18]):[]}
+    let first=-1;
+    const available=new Set(initial),cleared=new Set(),pending=new Set(rows.keys()),rounds=[];
+    while(pending.size){
+      const reachable=[...pending].filter(i=>{
+        if(i>=18&&i<26)return available.has(i+1);
+        if(i===3&&!cleared.has(4))return false;
+        return (requirements[i]||[]).every(x=>available.has(x));
+      });
+      if(opt.weak){
+        const bosses=shuffle(reachable.filter(i=>i>=18&&i<26));
+        for(const i of bosses){
+          if(first===-1){first=i;continue}
+          const j=remaining.findIndex(id=>available.has(id));
+          if(j<0)reachable.splice(reachable.indexOf(i),1);
+          else weaknesses[i-18]=[remaining.splice(j,1)[0],damage()];
+        }
+      }
+      if(!reachable.length)return null;
+      rounds.push(reachable);
+      for(const i of reachable){
+        pending.delete(i);
+        if(i>=18&&i<26)cleared.add(i-17);
+        for(const id of rows[i])if(id)available.add(id);
+      }
+    }
+    if(cleared.size!==8||!available.has(27)||!available.has(28))return null;
+    if(opt.weak){
+      weaknesses[first-18]=[remaining[0],damage()];
+      weaknesses.push([11+next(8),damage()]);
+    }
+    return rounds;
+  }
+  const ids=Array(8).fill(1).concat([2,2],Array.from({length:40},(_,i)=>i+3));
+  const configured=initial.length||[opt.items,opt.armor,opt.boss,opt.shop].includes(false);
+  function distribute(){
+    const rows=Array.from({length:38},()=>[]),pool=ids.slice();
+    for(const v of initial){
+      const j=pool.indexOf(v);
+      if(j<0)throw Error('Invalid starting gear');
+      pool.splice(j,1);
+    }
+    function fixed(pos,values){
+      values.forEach((v,k)=>{
+        const j=pool.indexOf(v);
+        if(j>=0){rows[pos+k].push(v);pool.splice(j,1)}
+      })
+    }
+    if(opt.items===false)fixed(0,[1,1,1,1,1,1,1,1,2,2]);
+    if(opt.armor===false)fixed(10,[4,5,6,3,10,7,8,9]);
+    if(opt.boss===false)fixed(18,[11,12,13,14,15,16,17,18]);
+    if(opt.shop===false)fixed(26,Array.from({length:12},(_,i)=>29+i));
+    shuffle(pool);
+    for(const r of rows)if(!r.length)r.push(pool.pop());
+    for(const i of shuffle(Array.from({length:76},(_,i)=>i%38)).slice(0,pool.length))rows[i].push(pool.pop());
+    return rows;
+  }
+  if(initial.length>12)throw Error('Too many starting items');
+  for(let tries=0;tries<50000;tries++){
+    let rows;
+    if(configured)rows=distribute();else{
+    const deck=shuffle(ids.slice());rows=Array.from({length:38},()=>[deck.pop()]);
+    for(const i of shuffle(Array.from({length:76},(_,i)=>i%38)).slice(0,12))rows[i].push(deck.pop());
+    }
+    if(rows.some(r=>new Set(r).size!==r.length))continue;
+    // Una compra de progresión debe ser asequible. Evitar depender del paquete de armadura.
+    const progressionItem=x=>[3,6,11,15,16,17].includes(x)||x>=19&&x<=28;
+    if(!configured){
+    if(rows.some((r,i)=>i>=26&&prices[i-26]>500&&r.some(progressionItem)))continue;
+    if(rows.slice(10,14).some(r=>r.some(progressionItem)))continue;
+    if(!rows.slice(26).some(r=>r.some(progressionItem)))continue;
+    if(!rows.slice(18,26).some(r=>r.some(x=>x>=19&&x<=28)))continue;
+    if(!rows.slice(0,12).some(r=>r.some(x=>x>=19&&x<=26)))continue;
+    if(!rows.slice(0,18).some(r=>r.some(x=>x>=11&&x<=18)))continue;
+    }
+    const rounds=solve(rows);
+    if(!rounds)continue;
+    return {rows:rows.map(r=>r.concat([0,0]).slice(0,3)),rounds,tries,initial,weaknesses};
+  }
+  throw Error('No valid layout found. Try another seed.');
+}
+if(typeof module!=='undefined')module.exports=progression;
+
+function makePatch(seed,options){
+  const plan=progression(seed,options);
+  const asHex=values=>values.map(x=>x.toString(16).padStart(2,'0')).join('');
+  const boss=plan.rows.slice(18,26).map(row=>(row.find(v=>v>=11&&v<=18)||10)-10);
+  const changes=[...db.core];
+  for(const feature of ['fast','msg','skip'])if(options[feature])changes.push(...db[feature]);
+  for(const [i,bytes] of [plan.rows.flat(),boss].entries()){
+    const [pos,old]=db.blocks[i];changes.push([pos,asHex(bytes),old]);
+  }
+  let custom=false;
+  db.colors.forEach(([pos,old],i)=>{
+    const hex=options.colors?.[i]??old;
+    if(hex===old)return;
+    if(!/^[a-f0-9]{12}$/.test(hex))throw Error('Invalid palette');
+    changes.push([pos,hex,old.match(/../g).reduce((s,b)=>s+parseInt(b,16),0)]);
+    custom=true;
+  });
+  if(plan.initial.length){
+    changes.push([0x2a6f3,'c3407f',0x3e+0x28+0x21],
+      [0x2bf40,'fa04c0fe0420083e0621007dcd75063e2821b979c3f866',0],
+      [0x1bd00,'21107d2aa7c8e5cd407be118f6000000'+asHex(plan.initial)+'00',0]);
+  }
+  if(options.full){
+    changes.push([0xf3e68,'c3207f',0xfa+0xfb+0xc0],
+      [0xf3f20,
+        ['fb03','9bff','c0ff','f7df','f8df','f9ff'].map(pair=>'fa'+pair.slice(0,2)+'c0e6'+pair.slice(2)+'fe'+pair.slice(2)+'2000').map((s,i)=>s.slice(0,-2)+asHex([56-9*(i+1)])).join('')+'37c9a7c9',0]);
+  }
+  const weaknessLog=[];
+  plan.weaknesses.forEach(([weapon,dmg],i)=>{
+    const [pos,total]=db.damage[i],column=[3,1,2,0,4,6,7,5][weapon-11];
+    const values=Array(8).fill(2).concat(Array(8).fill(3));
+    values[column]=dmg;values[column+8]=Math.min(7,dmg+2);
+    changes.push([pos,asHex(values),total]);
+    weaknessLog.push((i===8?'Sigma':db.locations[i+18])+' / '+db.names[weapon]+' ('+dmg+' / '+values[column+8]+')');
+  });
+  let sum=db.checksum;
+  const entries=changes.map(([offset,hex,orig])=>{
+    const bytes=hex.match(/../g).map(v=>parseInt(v,16));
+    sum+=bytes.reduce((n,v)=>n+v,0)-orig;
+    return [offset,bytes];
+  });
+  entries.push([334,[sum>>>8&255,sum&255]]);
+  const ips=[80,65,84,67,72];
+  for(const [pos,b] of entries.sort((a,b)=>a[0]-b[0]))
+    ips.push(pos>>>16,pos>>>8&255,pos&255,b.length>>>8,b.length&255,...b);
+  ips.push(69,79,70);
+  const name=['MX2',seed,options.fast?'Fast':'Classic',options.msg?'Messages':'',options.skip?'SkipIntro':'',custom?'Colors':'',options.weak?'Weak':'',options.full?'Full':'',plan.initial.length?'Gear':''].filter(Boolean).join('-');
+  const line=i=>db.locations[i]+' → '+plan.rows[i].filter(Boolean).map(id=>db.names[id]).join(' + ');
+  const list='Seed '+seed+' / '+name+'\nStarting gear — '+(plan.initial.map(i=>db.names[i]).join(', ')||'None')+'\nFull progression — '+!!options.full+'\n\n'+plan.rounds.map((round,i)=>'Access round '+(i+1)+'\n'+round.map(line).join('\n')).join('\n\n');
+  return {name,plan,entries,ips:new Uint8Array(ips),list:list+(weaknessLog.length?'\n\nX weaknesses (normal / charged)\n'+weaknessLog.join('\n'):'')+'\n\nSettings\n'+JSON.stringify(options,null,2)};
+}
+
+
+const sprites=[["00000000000033330000000000000000", "00000000003321113300000000000000", "00000000032222221130000000000000", "00000000322221222333000000000000", "00000000322211112311300000000000", "00000000313133311231300000000000", "00000003231313133123000000000000", "00000033333313131330000000000000", "00000322233311111133330000000000", "00000311223231311331313000000000", "00003113323223333031311300000000", "00032231131222213323311300000000", "00322211332113311221331300000000", "00322111113222333222133000000000", "00032111113222130333330000000000", "00003311131331113300000000000000", "00000333313003122230000000000000", "00003222330000322230000000000000", "00032222230003222223000000000000", "00322222230003222223000000000000", "00333322330003322333300000000000", "03222233300003233222230000000000", "32222222300003222222223000000000", "33333333000000333333333000000000"], ["00000000030000300000000000000000", "00000000033000330000000000000000", "00000000032333323300000000000000", "00000003032211112230000000000000", "00000003332221111223000000000000", "00000003232222213333300000000000", "00003303222332223111300000000000", "00003233211313322313300000000000", "00003113131133133232300000000000", "00031333121131131323000000000000", "00033333311223111133333000000000", "00223211233333131312223000000000", "03333211322123333112323000000000", "31133321312221131123333000000000", "31331332313331132233313330000000", "31131333333112233332313113000000", "31113123323333333222133313000000", "23133122323133113322133113000000", "22331223333311131332131130000000", "22133331333333333131313300000000", "02211311133222033331130000000000", "02221311122322003331113000000000", "00222231222232000322113000000000", "00022232222223203222222300000000", "00000321222211223112222130000000", "00000311122113101311222113000000", "00000333332112121211221333300000", "00000311123311303112333221130000", "00003111112233000332222211113000", "00003333333330000033333333333000"]];
+const BPS_MAGIC = "BPS1";
+
+let crcTable;
+
+function inspectBpsPatch(patchBytes) {
+  const patch = asUint8Array(patchBytes);
+  if (patch.length < 19 || readAscii(patch, 0, 4) !== BPS_MAGIC) {
+    throw new Error("The base file is not a valid BPS patch.");
+  }
+
+  const cursor = { offset: 4 };
+  const sourceSize = readBpsNumber(patch, cursor);
+  const targetSize = readBpsNumber(patch, cursor);
+  const metadataSize = readBpsNumber(patch, cursor);
+  const metadataEnd = cursor.offset + metadataSize;
+  if (metadataEnd > patch.length - 12) {
+    throw new Error("The BPS patch metadata is corrupted.");
+  }
+
+  cursor.offset = metadataEnd;
+  const footerOffset = patch.length - 12;
+  const sourceCrc = readUint32Le(patch, footerOffset);
+  const targetCrc = readUint32Le(patch, footerOffset + 4);
+  const patchCrc = readUint32Le(patch, footerOffset + 8);
+  const computedPatchCrc = crc32(patch.subarray(0, patch.length - 4));
+
+  if (computedPatchCrc !== patchCrc) {
+    throw new Error(
+      `The BPS patch is corrupted. Expected CRC ${formatCrc(patchCrc)}, got ${formatCrc(computedPatchCrc)}.`,
+    );
+  }
+
+  return {
+    sourceSize,
+    targetSize,
+    sourceCrc,
+    targetCrc,
+    patchCrc,
+    actionsOffset: cursor.offset,
+    footerOffset,
+  };
+}
+
+function applyBpsPatch(sourceBytes, patchBytes) {
+  const source = asUint8Array(sourceBytes);
+  const patch = asUint8Array(patchBytes);
+  const info = inspectBpsPatch(patch);
+
+  if (source.length !== info.sourceSize) {
+    throw new Error(`The source file must be ${info.sourceSize} bytes; it is ${source.length}.`);
+  }
+
+  const sourceCrc = crc32(source);
+  if (sourceCrc !== info.sourceCrc) {
+    throw new Error(
+      `Incompatible file version. Expected CRC ${formatCrc(info.sourceCrc)}, got ${formatCrc(sourceCrc)}.`,
+    );
+  }
+
+  const output = new Uint8Array(info.targetSize);
+  const cursor = { offset: info.actionsOffset };
+  let outputOffset = 0;
+  let sourceRelativeOffset = 0;
+  let targetRelativeOffset = 0;
+
+  while (cursor.offset < info.footerOffset) {
+    const action = readBpsNumber(patch, cursor);
+    const mode = action & 0x03;
+    const length = (action >>> 2) + 1;
+
+    if (outputOffset + length > output.length) {
+      throw new Error("The BPS patch is trying to write outside the target file.");
+    }
+
+    if (mode === 0) {
+      ensureRange(source, outputOffset, length, "SourceRead");
+      output.set(source.subarray(outputOffset, outputOffset + length), outputOffset);
+    } else if (mode === 1) {
+      ensureRange(patch, cursor.offset, length, "TargetRead");
+      output.set(patch.subarray(cursor.offset, cursor.offset + length), outputOffset);
+      cursor.offset += length;
+    } else if (mode === 2) {
+      sourceRelativeOffset += readBpsSignedNumber(patch, cursor);
+      ensureRange(source, sourceRelativeOffset, length, "SourceCopy");
+      output.set(source.subarray(sourceRelativeOffset, sourceRelativeOffset + length), outputOffset);
+      sourceRelativeOffset += length;
+    } else {
+      targetRelativeOffset += readBpsSignedNumber(patch, cursor);
+      ensureRange(output, targetRelativeOffset, length, "TargetCopy");
+      for (let index = 0; index < length; index += 1) {
+        output[outputOffset + index] = output[targetRelativeOffset + index];
+      }
+      targetRelativeOffset += length;
+    }
+
+    outputOffset += length;
+  }
+
+  if (outputOffset !== info.targetSize) {
+    throw new Error(`The BPS patch generated ${outputOffset} bytes; expected ${info.targetSize}.`);
+  }
+
+  const targetCrc = crc32(output);
+  if (targetCrc !== info.targetCrc) {
+    throw new Error(
+      `The prepared file does not match the patch. Expected CRC ${formatCrc(info.targetCrc)}, got ${formatCrc(targetCrc)}.`,
+    );
+  }
+
+  return output;
+}
+
+function createBpsPatch(sourceBytes, targetBytes) {
+  const source = asUint8Array(sourceBytes);
+  const target = asUint8Array(targetBytes);
+  // Expanded MBC5 output mirrors banks 01..3F after the new bank 40.
+  // Encode that tail as TargetCopy instead of embedding a second ROM copy.
+  let mirrorStart = target.length;
+  if (source.length === 0x100000 && target.length === 0x200000) {
+    const start = 0x104000;
+    let identical = true;
+    for (let i = start; i < target.length; i++) {
+      if (target[i] !== target[i - 0x100000]) { identical = false; break; }
+    }
+    if (identical) mirrorStart = start;
+  }
+  const patch = [
+    ...asciiBytes(BPS_MAGIC),
+    ...writeBpsNumber(source.length),
+    ...writeBpsNumber(target.length),
+    ...writeBpsNumber(0),
+  ];
+
+  let offset = 0;
+  while (offset < target.length) {
+    if (offset === mirrorStart) {
+      patch.push(...writeBpsNumber(((target.length - offset - 1) << 2) | 3));
+      patch.push(...writeBpsNumber(0x4000 << 1)); // first TargetCopy: relative to 0
+      break;
+    }
+    const canReadSource = offset < source.length && source[offset] === target[offset];
+    let length = 1;
+
+    if (canReadSource) {
+      while (offset + length < target.length && offset + length < source.length && source[offset + length] === target[offset + length]) {
+        length += 1;
+      }
+      patch.push(...writeBpsNumber(((length - 1) << 2) | 0));
+    } else {
+      while (
+        offset + length < mirrorStart &&
+        !(offset + length < source.length && source[offset + length] === target[offset + length])
+      ) {
+        length += 1;
+      }
+      patch.push(...writeBpsNumber(((length - 1) << 2) | 1));
+      for (let index = 0; index < length; index += 1) patch.push(target[offset + index]);
+    }
+
+    offset += length;
+  }
+
+  patch.push(...writeUint32Le(crc32(source)));
+  patch.push(...writeUint32Le(crc32(target)));
+
+  const patchWithoutPatchCrc = Uint8Array.from(patch);
+  patch.push(...writeUint32Le(crc32(patchWithoutPatchCrc)));
+  return Uint8Array.from(patch);
+}
+
+function crc32(bytes) {
+  const data = asUint8Array(bytes);
+  const table = getCrcTable();
+  let crc = 0xffffffff;
+
+  for (const byte of data) {
+    crc = table[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  }
+
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function formatCrc(value) {
+  return (value >>> 0).toString(16).padStart(8, "0").toUpperCase();
+}
+
+function readBpsNumber(bytes, cursor) {
+  let data = 0;
+  let shift = 1;
+
+  while (true) {
+    if (cursor.offset >= bytes.length) throw new Error("Numero BPS incompleto.");
+    const value = bytes[cursor.offset++];
+    data += (value & 0x7f) * shift;
+    if (value & 0x80) return data;
+    shift <<= 7;
+    data += shift;
+  }
+}
+
+function writeBpsNumber(value) {
+  let data = Number(value);
+  if (!Number.isInteger(data) || data < 0) throw new Error("Invalid BPS number.");
+  const bytes = [];
+
+  while (true) {
+    const byte = data & 0x7f;
+    data >>>= 7;
+    if (data === 0) {
+      bytes.push(byte | 0x80);
+      break;
+    }
+    bytes.push(byte);
+    data -= 1;
+  }
+
+  return bytes;
+}
+
+function readBpsSignedNumber(bytes, cursor) {
+  const value = readBpsNumber(bytes, cursor);
+  const magnitude = value >>> 1;
+  return value & 1 ? -magnitude : magnitude;
+}
+
+function writeUint32Le(value) {
+  const data = value >>> 0;
+  return [data & 0xff, (data >>> 8) & 0xff, (data >>> 16) & 0xff, (data >>> 24) & 0xff];
+}
+
+function readUint32Le(bytes, offset) {
+  ensureRange(bytes, offset, 4, "CRC");
+  return (
+    bytes[offset] |
+    (bytes[offset + 1] << 8) |
+    (bytes[offset + 2] << 16) |
+    (bytes[offset + 3] << 24)
+  ) >>> 0;
+}
+
+function readAscii(bytes, offset, length) {
+  return String.fromCharCode(...bytes.subarray(offset, offset + length));
+}
+
+function asciiBytes(value) {
+  return [...value].map((char) => char.charCodeAt(0) & 0xff);
+}
+
+function ensureRange(bytes, offset, length, operation) {
+  if (offset < 0 || offset + length > bytes.length) {
+    throw new Error(`${operation} out of range at 0x${Math.max(0, offset).toString(16).toUpperCase()}.`);
+  }
+}
+
+function asUint8Array(value) {
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  throw new TypeError("Se esperaba un Uint8Array o ArrayBuffer.");
+}
+
+function getCrcTable() {
+  if (crcTable) return crcTable;
+
+  crcTable = new Uint32Array(256);
+  for (let index = 0; index < 256; index += 1) {
+    let value = index;
+    for (let bit = 0; bit < 8; bit += 1) {
+      value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
+    }
+    crcTable[index] = value >>> 0;
+  }
+  return crcTable;
+}
+
+
+
+// UI
+const el=id=>document.getElementById(id);
+function current(){
+ const seed=el('seed').value.trim();
+ if(!/^[A-Za-z0-9]{1,32}$/.test(seed))throw Error('Use 1 to 32 letters or digits.');
+ return makePatch(seed,{...settings(),colors});
+}
+function refresh(){
+ el('valid').textContent=/^[A-Za-z0-9]{1,32}$/.test(el('seed').value.trim())?'Seed '+el('seed').value.trim():'Invalid seed'; el('status').textContent='';
+}
+el('seed').oninput=refresh;
+el('roll').onclick=()=>{el('seed').value=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase();refresh()};
+for(const id of ['ips','log','rom','bps'])el(id).onclick=async()=>{
+ try{
+ const patch=current();let data=patch.ips,ext='.ips';
+ if(id==='log'){data=patch.list;ext='-Spoiler.txt'}
+ if(id==='rom'||id==='bps'){
+ const f=el('file').files[0];if(!f)throw Error('Choose a clean .gbc file first.');
+ data=new Uint8Array(await f.arrayBuffer());
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+ if(hash!==db.digest)throw Error('ROM mismatch. Select the clean USA, Europe release.');
+ const source=data.slice();
+ for(const [pos,bytes] of patch.entries)data.set(bytes,pos);
+ ext='.gbc';if(id==='bps'){data=createBpsPatch(source,data);ext='.bps'}
+ }
+ const a=document.createElement('a');a.download=patch.name+ext;a.href=URL.createObjectURL(new Blob([data]));a.click();if(id!=='log'&&el('auto').checked)download(patch.list,patch.name+'-Spoiler.txt');setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ el('status').textContent='Ready · '+a.download;
+ }catch(e){el('status').textContent=e.message}
+};
+
+
+const colors=db.colors.map(c=>c[1]);
+let player=0;
+const presets=['','de7be0034208','ff7f17640c20','ff7fff036500','ff7ff07e4028','ff5f1f000900'];
+const byte=n=>n.toString(16).padStart(2,'0');
+function render(){
+ el('weapon').value=player>=2?String(player):'';
+ const value=colors[player],ctx=el('sprite').getContext('2d');
+ const rgb=value.match(/..../g).map((word,i)=>{
+   const v=parseInt(word.slice(2)+word.slice(0,2),16);
+   return el('c'+i).value='#'+[0,5,10].map(n=>byte(Math.round(((v>>n)&31)*255/31))).join('');
+ });
+ ctx.clearRect(0,0,32,32);
+ sprites[player===1?1:0].forEach((row,y)=>[...row].forEach((p,x)=>{
+   if(p!=='0'){ctx.fillStyle=rgb[p-1];ctx.fillRect(x+(player===1?1:4),y+(player===1?1:4),1,1)}
+ }));
+ el('hex').value=value.toUpperCase();
+ const index=presets.indexOf(value);
+ el('preset').selectedIndex=value===db.colors[player][1]?0:index<0?6:index;
+ ['x','zero'].forEach((id,i)=>el(id).setAttribute('aria-pressed',String(i===player)));
+ el('status').textContent='';
+}
+['x','zero'].forEach((id,i)=>el(id).onclick=()=>{player=i;render()});
+el('preset').onchange=()=>{colors[player]=presets[el('preset').selectedIndex]||db.colors[player][1];render()};
+el('reset').onclick=()=>{colors[player]=db.colors[player][1];render()};
+el('hex').onchange=e=>{
+ const s=e.target.value.toLowerCase();
+ if(!/^([0-9a-f]{2}[0-7][0-9a-f]){3}$/.test(s)){render();el('status').textContent='Enter three little-endian RGB555 colors.';return}
+ colors[player]=s;render()
+};
+for(let i=0;i<3;i++)el('c'+i).oninput=e=>{
+ const v=e.target.value.slice(1).match(/../g).reduce((n,h,j)=>n|(Math.round(parseInt(h,16)*31/255)<<(5*j)),0);
+ const a=colors[player].match(/..../g);a[i]=byte(v&255)+byte(v>>8);colors[player]=a.join('');render()
+};
+render();
+el('file').onchange=async()=>{
+ const f=el('file').files[0];el('bps').disabled=el('rom').disabled=true;
+ el('fileName').textContent=f?.name||'Select a .gbc file';
+ el('loaded').textContent=f?'Checking ROM':'No ROM loaded';
+ if(!f)return;
+ try{
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),byte).join('');
+ if(el('file').files[0]!==f)return;
+ el('bps').disabled=el('rom').disabled=digest!==db.digest;
+ el('loaded').textContent=el('rom').disabled?'ROM mismatch':'ROM verified';
+ }catch{el('loaded').textContent='Cannot read ROM'}
+};
+const switches=['weak','fast','msg','skip','items','armor','boss','shop','lock','full','auto'];
+const picks=[];
+for(let i=1;i<=42;i++){
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.value=i;
+ label.append(box,db.names[i]);picks.push(box);el('pick').append(label);
+ box.onchange=updateGear;
+}
+function updateGear(){
+ el('selection').hidden=el('gear').value!=='custom';
+ const unlocked=!el('lock').checked;
+ for(const b of picks)if(unlocked&&+b.value>=19&&+b.value<=26)b.checked=false;
+ const count=picks.filter(b=>b.checked).length;
+ for(const b of picks)b.disabled=(!b.checked&&count>=4)||(unlocked&&+b.value>=19&&+b.value<=26);
+ refresh()
+}
+el('gear').onchange=el('lock').onchange=updateGear;
+function settings(){
+ return {...Object.fromEntries(switches.map(id=>[id,el(id).checked])),gear:el('gear').value,selected:picks.filter(b=>b.checked).map(b=>+b.value)};
+}
+function download(text,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+for(let i=2;i<colors.length;i++)el('weapon').add(new Option(db.names[i+9],String(i)));
+el('weapon').onchange=e=>{player=Number(e.target.value);render()};
+function randomize(chaos){
+ const rnd=n=>Math.floor(Math.random()*n);
+ for(let i=0;i<colors.length;i++){
+  const channels=[rnd(28)+4,rnd(28)+4,rnd(28)+4];channels[rnd(3)]=31;
+  colors[i]=[0,1,2].map(j=>{
+   const word=channels.reduce((w,c,k)=>w|((chaos?rnd(32):[25+(c>>3),Math.round(c*.76),c>>2][j])<<(5*k)),0);
+   return byte(word&255)+byte(word>>8)
+  }).join('')
+ }
+ render()
+}
+el('randomColors').onclick=()=>randomize(false);
+el('chaos').onclick=()=>randomize(true);
+el('saveColors').onclick=()=>download(JSON.stringify({colors}),'MX2-palettes.json');
+el('share').onclick=()=>download(JSON.stringify({colors,seed:el('seed').value,...settings()},null,2),'MX2-settings.json');
+for(const [button,file] of [['loadColors','colorFile'],['restore','settingsFile']]){
+ el(button).onclick=()=>el(file).click();
+ el(file).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   const cfg=JSON.parse(await f.text());
+   if(!Array.isArray(cfg.colors)||cfg.colors.length!==colors.length||cfg.colors.some(c=>typeof c!=='string'||!/^([a-f0-9]{2}[0-7][a-f0-9]){3}$/.test(c)))throw Error();
+   if(file==='settingsFile'){
+    if(!switches.every(k=>typeof cfg[k]==='boolean')||!['none','normal','generous','custom'].includes(cfg.gear)||!Array.isArray(cfg.selected)||cfg.selected.length>4||cfg.selected.some(i=>!Number.isInteger(i)||i<1||i>42)||typeof cfg.seed!=='string'||!/^[a-zA-Z0-9]{1,32}$/.test(cfg.seed))throw Error();
+    for(const k of switches)el(k).checked=cfg[k];
+    el('gear').value=cfg.gear;el('seed').value=cfg.seed;
+    for(const b of picks)b.checked=cfg.selected.includes(+b.value);
+    updateGear()
+   }
+   colors.splice(0,colors.length,...cfg.colors);render()
+  }catch{el('status').textContent='Invalid MX2 settings file.'}
+  e.target.value=''
+ }
+}
+
+el('tracker').onclick=()=>{
+ const a=document.createElement('a');
+ a.href='tracker.zip';
+ a.download='MX2-BizHawk-Tracker.zip';
+ a.click();
+};
+
+</script></html>
