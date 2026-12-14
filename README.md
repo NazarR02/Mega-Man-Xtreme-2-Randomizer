@@ -26,18 +26,6 @@ Each seed and option set produces the same placements, so you can share the seed
 
 Open the tracker from the randomizer page and load [`web/bizhawk/mx2-tracker.lua`](web/bizhawk/mx2-tracker.lua) in BizHawk's Lua Console. Keep the tracker page, Lua script, assets, and `state.js` together. The script reads the running game and updates the tracker with acquired equipment and keys.
 
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| [`web/`](web/) | Standalone randomizer page, tracker, and downloadable seed patches |
-| [`src/`](src/) | Page template, styles, randomizer and tracker source |
-| [`tools/`](tools/) | Seed generation, packaging, and development utilities |
-| [`data/`](data/) | Universal item table and seed data |
-| [`docs/`](docs/) | Technical notes, project context, and history |
-
-
-
 ## License
 
 See [`LICENSE`](LICENSE).
